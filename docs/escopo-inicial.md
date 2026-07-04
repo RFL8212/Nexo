@@ -1,8 +1,8 @@
-# Escopo Inicial do Nexo
+# Escopo Inicial do NEXO
 
 ## Objetivo
 
-Criar a base do sistema Nexo para evoluir de forma organizada, com documentação, estrutura de projeto e historico versionado no GitHub.
+Criar a base do sistema NEXO para evoluir de forma organizada, com documentacao, estrutura de projeto e historico versionado no GitHub.
 
 ## Diretrizes
 
@@ -25,3 +25,4 @@ Criar a base do sistema Nexo para evoluir de forma organizada, com documentaçã
 - Criar o scaffold do projeto.
 - Configurar comandos de desenvolvimento.
 - Configurar publicacao ou deploy quando necessario.
+- Preparar conexao com o Mocha.com.
