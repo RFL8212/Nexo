@@ -36,3 +36,4 @@ __pycache__/
 # Local generated files
 tmp/
 temp/
+backups/

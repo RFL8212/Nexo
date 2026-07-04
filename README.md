@@ -6,31 +6,54 @@ NEXO is a system in development focused on organizing core workflows, data, deci
 
 O NEXO nasce como uma base organizada para evoluir o produto com controle de versao, documentacao clara e estrutura preparada para codigo, testes e integracoes futuras.
 
-## Tecnologias Previstas
+## Tecnologias
 
-- Frontend: a definir conforme o escopo da primeira interface.
-- Backend: a definir conforme os fluxos e dados do sistema.
-- Banco de dados: a definir.
-- Testes automatizados: a definir com a stack escolhida.
+- Backend: Node.js e Express.
+- Banco de dados: MongoDB.
+- ODM: Mongoose.
+- Autenticacao: JWT.
+- Testes automatizados: Jest, Supertest e MongoDB Memory Server.
 - Versionamento: Git e GitHub.
 
 ## Estrutura de Pastas
 
 - `docs/` - planejamento, escopo, decisoes tecnicas e notas do produto.
 - `src/` - codigo-fonte da aplicacao.
+- `scripts/db/` - seed, reset, migracao de indices, backup e restore.
 - `tests/` - testes automatizados.
 - `.gitignore` - regras para evitar envio de arquivos sensiveis ou gerados.
 
 ## Como Rodar Localmente
 
-O scaffold tecnico ainda sera definido. Quando a stack for escolhida, esta secao deve receber os comandos oficiais de instalacao, desenvolvimento, testes e build.
+Crie um arquivo `.env` baseado em `.env.example` e preencha as variaveis locais.
 
-Fluxo previsto:
+Instale as dependencias:
 
-1. Clonar o repositorio.
-2. Instalar dependencias.
-3. Configurar variaveis locais em `.env` ou `.env.local`.
-4. Rodar o servidor de desenvolvimento.
+```bash
+npm install
+```
+
+Execute a API:
+
+```bash
+npm run dev
+```
+
+Scripts de banco:
+
+```bash
+npm run db:seed
+npm run db:reset
+npm run db:migrate
+npm run db:backup
+npm run db:restore
+```
+
+Testes:
+
+```bash
+npm test
+```
 
 ## Como Contribuir
 
@@ -42,8 +65,8 @@ Fluxo previsto:
 
 ## Proximos Passos
 
-1. Definir o primeiro modulo funcional do NEXO.
-2. Escolher a stack inicial.
-3. Criar o scaffold da aplicacao.
-4. Configurar comandos de desenvolvimento e testes.
-5. Preparar o projeto para conexao com o Mocha.com.
+1. Configurar ambiente MongoDB real.
+2. Conectar a API ao frontend ou ao Mocha.com.
+3. Evoluir controllers especificos por modulo.
+4. Adicionar politicas refinadas de escopo por equipe e usuario.
+5. Preparar pipeline de deploy.
