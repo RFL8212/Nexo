@@ -8,29 +8,39 @@ O NEXO nasce como uma base organizada para evoluir o produto com controle de ver
 
 ## Tecnologias Previstas
 
-- Frontend: a definir conforme o escopo da primeira interface.
-- Backend: a definir conforme os fluxos e dados do sistema.
-- Banco de dados: a definir.
+- Frontend: Vinext, React, TypeScript e Tailwind CSS.
+- Backend: Cloudflare Worker compativel com Sites.
+- Banco de dados: ainda nao usado nesta versao.
 - Testes automatizados: a definir com a stack escolhida.
 - Versionamento: Git e GitHub.
+
+## Interface Atual
+
+O painel publicado do Sistema Nexo ja permite acompanhar a esteira operacional,
+criar solicitacoes, selecionar processos, reatribuir responsaveis, marcar itens
+como validados e manter um historico local das ultimas acoes no navegador.
+
+URL de producao:
+https://sistema-nexo-20260716.maquinademinerao.chatgpt.site
 
 ## Estrutura de Pastas
 
 - `docs/` - planejamento, escopo, decisoes tecnicas e notas do produto.
+- `app/` - interface principal do painel operacional.
+- `build/` - plugin local de build do Sites.
+- `public/` - assets publicos do site.
 - `src/` - codigo-fonte da aplicacao.
 - `tests/` - testes automatizados.
 - `.gitignore` - regras para evitar envio de arquivos sensiveis ou gerados.
 
 ## Como Rodar Localmente
 
-O scaffold tecnico ainda sera definido. Quando a stack for escolhida, esta secao deve receber os comandos oficiais de instalacao, desenvolvimento, testes e build.
-
-Fluxo previsto:
-
-1. Clonar o repositorio.
-2. Instalar dependencias.
-3. Configurar variaveis locais em `.env` ou `.env.local`.
-4. Rodar o servidor de desenvolvimento.
+```bash
+pnpm install
+pnpm run dev
+pnpm run lint
+pnpm run build
+```
 
 ## Como Contribuir
 
