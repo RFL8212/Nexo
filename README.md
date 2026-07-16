@@ -1,49 +1,65 @@
-# NEXO
+# NEXO — Next.js + Supabase SSR
 
-NEXO is a system in development focused on organizing core workflows, data, decisions, and operational routines in one reliable place.
+Plataforma de gestão jurídica com Server Components, RLS, Portal do Cliente e Jurimetria.
 
-## Resumo do Sistema
+## Stack
 
-O NEXO nasce como uma base organizada para evoluir o produto com controle de versao, documentacao clara e estrutura preparada para codigo, testes e integracoes futuras.
+- **Frontend:** Next.js 15 (App Router) + React 18 + TypeScript + Tailwind CSS
+- **Backend/Auth:** Supabase (PostgreSQL + Auth + Storage + RLS)
+- **Architecture:** Server Components + SSR (segurança no servidor, chaves privadas)
 
-## Tecnologias Previstas
+## Instalação
 
-- Frontend: a definir conforme o escopo da primeira interface.
-- Backend: a definir conforme os fluxos e dados do sistema.
-- Banco de dados: a definir.
-- Testes automatizados: a definir com a stack escolhida.
-- Versionamento: Git e GitHub.
+```bash
+npm install
+cp .env.example .env.local  # ou configure as variáveis de ambiente
+npm run dev                  # http://localhost:3000
+```
 
-## Estrutura de Pastas
+## Scripts
 
-- `docs/` - planejamento, escopo, decisoes tecnicas e notas do produto.
-- `src/` - codigo-fonte da aplicacao.
-- `tests/` - testes automatizados.
-- `.gitignore` - regras para evitar envio de arquivos sensiveis ou gerados.
+- `npm run dev` — desenvolvimento
+- `npm run build` — build de produção
+- `npm run start` — rodar build
+- `npm run typecheck` — verificação de tipos
 
-## Como Rodar Localmente
+## Arquitetura
 
-O scaffold tecnico ainda sera definido. Quando a stack for escolhida, esta secao deve receber os comandos oficiais de instalacao, desenvolvimento, testes e build.
+- **Server Components** (`page.tsx` sem `"use client"`): autenticação, listagem de dados via RLS
+- **Client Components** (`"use client"` no topo): formulários, upload, estado local
+- **Middleware** (`middleware.ts`): refresh automático de sessão, proteção de rotas
+- **Utils Supabase:** cliente server (`server.ts`), cliente browser (`client.ts`)
 
-Fluxo previsto:
+## Segurança (LGPD by design)
 
-1. Clonar o repositorio.
-2. Instalar dependencias.
-3. Configurar variaveis locais em `.env` ou `.env.local`.
-4. Rodar o servidor de desenvolvimento.
+Todas as queries usam Row Level Security do PostgreSQL. O cliente enxerga apenas:
+- Seus próprios processos (`cliente_user_id = auth.uid()`)
+- Documentos marcados como `is_visible_cliente = true`
+- Comunicações do seu processo
 
-## Como Contribuir
+A barreira é o banco, testada em produção.
 
-1. Criar uma branch a partir de `main`.
-2. Implementar a alteracao com escopo claro.
-3. Atualizar documentacao quando necessario.
-4. Executar testes antes de enviar.
-5. Abrir um pull request para revisao.
+## Roadmap
 
-## Proximos Passos
+1. ✅ Auth, Onboarding, Processos, Documentos, Comunicações, Jurimetria
+2. ⏳ Upload de arquivos para Storage (presigned URLs)
+3. ⏳ Convite de equipe pela interface
+4. ⏳ Notificações por e-mail (Edge Functions)
+5. ⏳ Ingestão DataJud/CNJ para jurimetria
 
-1. Definir o primeiro modulo funcional do NEXO.
-2. Escolher a stack inicial.
-3. Criar o scaffold da aplicacao.
-4. Configurar comandos de desenvolvimento e testes.
-5. Preparar o projeto para conexao com o Mocha.com.
+## Deploy
+
+```bash
+# Vercel (recomendado — sem config)
+vercel deploy
+
+# Ou Docker
+docker build -t nexo . && docker run -p 3000:3000 nexo
+```
+
+## Próximos passos
+
+1. Criar seu usuário no [Dashboard do Supabase](https://supabase.com/dashboard)
+2. Rodar `npm run dev` e fazer o login
+3. Criar o escritório pelo onboarding
+4. Cadastrar o primeiro processo
